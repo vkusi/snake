@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Змейка</title>
+    <style>
+        * {
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1e2a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            background: #2d3e40;
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .scores {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            background: #1e2a2e;
+            padding: 10px 20px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            color: #f4d58c;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .current-score, .best-score {
+            background: #00000066;
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .best-score {
+            font-size: 1.2rem;
+        }
+
+        .game-field {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            background-color: #3b5e5c;
+            box-shadow: 0 0 0 4px #f4d58c;
+        }
+
+        td {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #2c4a48;
+            transition: all 0.05s linear;
+        }
+
+        /* клетка со змейкой */
+        .snake {
+            background-color: #2ecc71;
+            border-radius: 30%;
+            box-shadow: inset 0 0 0 2px #27ae60;
+        }
+
+        /* клетка с яблоком */
+        .apple {
+            background-color: #e74c3c;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff6b6b;
+        }
+
+        .restart-btn {
+            background: #f4d58c;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-family: monospace;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .restart-btn:hover {
+            background: #ffc857;
+            transform: scale(1.02);
+        }
+
+        .restart-btn.hidden {
+            display: none;
+        }
+
+        .info {
+            text-align: center;
+            margin-top: 10px;
+            color: #f4d58c;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="scores">
+        <div class="current-score">🍎 Очки: <span id="currentScore">0</span></div>
+        <div class="best-score">🏆 Рекорд: <span id="bestScore">—</span></div>
+    </div>
+    <div class="game-field">
+        <table id="snakeGrid">
+            <tbody id="gridBody"></tbody>
+        </table>
+    </div>
+    <button id="restartButton" class="restart-btn hidden">🔄 Новая игра</button>
+    <div class="info">▲ ▼ ◀ ▶  —  управление | Клик по полю для старта</div>
+</div>
+
+<script src="snake.js"></script>
+</body>
+</html>
